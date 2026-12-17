@@ -1,0 +1,422 @@
+/*
+ * Marco de la página: barra de pestañas, panel de navegación, escenario, pie,
+ * modo presentación y adaptación a pantallas estrechas.
+ * Colores, tipografía y espacios vienen de css/tokens/.
+ *
+ * La clase .js la pone cada página: sin JavaScript las diapositivas se leen seguidas.
+ */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+[hidden] { display: none !important; }
+
+body {
+  font-family: var(--fuente-principal);
+  color: var(--color-texto);
+  background: var(--color-superficie-alt);
+  line-height: var(--interlineado);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-info);
+  outline-offset: 2px;
+}
+
+.oculto {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+html:not(.js) :is(.solo-js, .copiar) { display: none; }
+
+
+/* ===== Rejilla general ===== */
+.js body {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / var(--ancho-panel) minmax(0, 1fr);
+  grid-template-areas:
+    'barra barra'
+    'panel escenario'
+    'panel pie';
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.js.sin-panel { --ancho-panel: 0rem; }
+.js.sin-panel .panel { display: none; }
+
+
+/* ===== Barra y pestañas ===== */
+.barra {
+  grid-area: barra;
+  display: flex;
+  align-items: end;
+  gap: var(--espacio-s);
+  padding: var(--espacio-s) var(--espacio-s) 0;
+  background: var(--color-superficie-alt);
+}
+
+.boton-barra {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--lado-boton);
+  height: var(--lado-boton);
+  margin-bottom: var(--espacio-xs);
+  border-radius: var(--radio);
+
+  &:hover { background: var(--color-borde); }
+
+  svg {
+    width: 1.4rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+
+.pestanas {
+  flex: 1;
+  display: flex;
+  gap: var(--espacio-xs);
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  a {
+    flex: none;
+    padding: var(--espacio-s) var(--espacio-l);
+    border-radius: var(--radio) var(--radio) 0 0;
+    color: var(--color-texto-suave);
+    font-weight: var(--peso-fuerte);
+    text-decoration: none;
+    white-space: nowrap;
+
+    &:hover { background: var(--color-borde); }
+    &:focus-visible { outline-offset: -3px; }
+
+    &[aria-current='page'] {
+      background: var(--color-primario);
+      color: var(--color-sobre-primario);
+    }
+  }
+}
+
+
+/* ===== Panel de navegación ===== */
+.panel {
+  grid-area: panel;
+  overflow-y: auto;
+  padding: var(--espacio-m) var(--espacio-s);
+  background: var(--color-superficie);
+  border-right: 1px solid var(--color-borde);
+  font-size: var(--letra-m);
+
+  ul { list-style: none; }
+
+  a,
+  summary {
+    display: block;
+    padding: 0.4rem 0.7rem;
+    border-radius: var(--radio-s);
+    color: inherit;
+    text-decoration: none;
+    cursor: pointer;
+
+    &:hover { background: var(--color-superficie-alt); }
+  }
+
+  > ul > li > a,
+  summary { font-weight: var(--peso-fuerte); }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    list-style: none;
+
+    &::-webkit-details-marker { display: none; }
+
+    &::after {
+      content: '';
+      flex: none;
+      width: 0.45rem;
+      height: 0.45rem;
+      margin: 0.4rem 0.2rem;
+      border: solid var(--color-texto-suave);
+      border-width: 0 2px 2px 0;
+      rotate: -45deg;
+    }
+  }
+
+  details[open] > summary::after { rotate: 45deg; }
+
+  details ul {
+    margin: 0 0 var(--espacio-xs) 0.9rem;
+    border-left: 1px solid var(--color-borde);
+  }
+
+  details a { border-radius: 0 var(--radio-s) var(--radio-s) 0; }
+
+  a[aria-current='page'] {
+    background: var(--color-acento-suave);
+    color: var(--color-primario);
+    font-weight: var(--peso-fuerte);
+    box-shadow: inset 3px 0 var(--color-primario);
+  }
+}
+
+.velo { display: none; }
+
+
+/* ===== Escenario y diapositiva ===== */
+.escenario {
+  grid-area: escenario;
+  container-type: inline-size;
+  background: var(--color-fondo);
+}
+
+.js .escenario { container-type: size; }
+.js .diapositiva:not(.activa) { display: none; }
+
+.diapositiva {
+  background: var(--color-fondo);
+  font-size: var(--u);
+}
+
+.js .diapositiva {
+  height: 100%;
+  overflow: auto;
+  animation: entrar 0.25s ease-out;
+}
+
+@keyframes entrar {
+  from { opacity: 0; translate: calc(var(--sentido, 1) * 1.2rem) 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.banda {
+  position: sticky;
+  top: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  min-height: var(--alto-banda);
+  padding: var(--espacio-s) var(--margen);
+  background: var(--color-primario);
+  color: var(--color-sobre-primario);
+
+  h2 {
+    font-size: var(--letra-xl);
+    font-weight: var(--peso-fuerte);
+    line-height: var(--interlineado-titulo);
+    outline: none;
+  }
+
+  .seccion {
+    font-weight: var(--peso-normal);
+    opacity: 0.85;
+
+    &::after { content: ' ·'; }
+  }
+}
+
+.cuerpo { padding: var(--espacio-m) var(--margen) var(--espacio-l); }
+
+.portada {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--espacio-m);
+  min-height: 60vh;
+  padding: var(--espacio-xl);
+  text-align: center;
+
+  img { width: calc(6.5 * var(--u)); height: auto; }
+
+  :is(h1, h2) {
+    font-size: var(--letra-3xl);
+    line-height: var(--interlineado-titulo);
+    color: var(--color-primario);
+    text-wrap: balance;
+    outline: none;
+  }
+
+  p { color: var(--color-texto-suave); }
+}
+
+
+/* Página de entrada */
+.entrada { min-height: 100dvh; }
+
+.accesos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14em), 1fr));
+  gap: var(--espacio-m);
+  width: min(100%, 56em);
+  margin-top: var(--espacio-l);
+
+  a {
+    padding: var(--espacio-m) var(--espacio-l);
+    border: 1px solid var(--color-borde);
+    border-top: 4px solid var(--color-primario);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    color: var(--color-texto);
+    font-size: var(--letra-s);
+    text-align: left;
+    text-decoration: none;
+
+    &:hover { background: var(--color-acento-suave); }
+  }
+
+  strong { display: block; color: var(--color-primario); font-size: var(--letra-xl); font-weight: var(--peso-fuerte); }
+}
+
+
+/* ===== Pie ===== */
+.pie {
+  grid-area: pie;
+  display: flex;
+  align-items: center;
+  gap: var(--espacio-m);
+  padding: var(--espacio-xs) var(--espacio-m);
+  background: var(--color-superficie);
+  border-top: 1px solid var(--color-borde);
+  font-size: var(--letra-m);
+
+  button {
+    min-height: var(--lado-boton);
+    padding: 0 var(--espacio-m);
+    border-radius: var(--radio);
+    color: var(--color-primario);
+    font-weight: var(--peso-fuerte);
+
+    &:hover { background: var(--color-acento-suave); }
+    &:disabled { opacity: 0.35; cursor: default; background: none; }
+  }
+
+  progress {
+    flex: 1;
+    height: 4px;
+    min-width: 0;
+    appearance: none;
+    border: 0;
+    border-radius: var(--radio-s);
+    overflow: hidden;
+    background: var(--color-borde);
+
+    &::-webkit-progress-bar { background: var(--color-borde); }
+    &::-webkit-progress-value { background: var(--color-primario); }
+    &::-moz-progress-bar { background: var(--color-primario); }
+  }
+
+  output {
+    min-width: 3.2rem;
+    text-align: center;
+    color: var(--color-texto-suave);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+
+/* ===== Visor de imágenes ===== */
+.visor {
+  margin: auto;
+  width: min(96vw, 1500px);
+  max-height: 96dvh;
+  padding: 1rem;
+  border: 0;
+  border-radius: var(--radio);
+  background: var(--color-lamina);
+
+  &::backdrop { background: var(--color-velo); }
+
+  img {
+    display: block;
+    width: 100%;
+    height: calc(96dvh - 5.5rem);
+    object-fit: contain;
+  }
+
+  .cerrar {
+    display: block;
+    margin: 0 0 0.5rem auto;
+    padding: 0.4rem 0.9rem;
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+  }
+}
+
+
+/* ===== Modo presentación ===== */
+.js.presentacion {
+  --ancho-panel: 0rem;
+
+  .barra,
+  .panel,
+  .velo,
+  .pie button { display: none; }
+
+  .diapositiva { --u: calc(min(1.875cqi, 3.5cqb) * var(--escala)); }
+
+  .pie {
+    padding: 0.2rem 1.5rem 0.4rem;
+    background: var(--color-fondo);
+    border: 0;
+    font-size: max(var(--letra-m), 1.1vw);
+  }
+}
+
+
+/* ===== Pantallas estrechas: el panel es un cajón ===== */
+@media (max-width: 800px) {
+  .js { --ancho-panel: 0rem; }
+
+  .js .panel {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 20;
+    width: min(var(--ancho-cajon), 85vw);
+    box-shadow: var(--sombra-cajon);
+  }
+
+  .js:not(.sin-panel, .presentacion) .velo {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: var(--color-velo);
+  }
+
+  .pestanas a { padding-inline: var(--espacio-m); font-size: var(--letra-s); }
+  .pie .rotulo { display: none; }
+  .pie button { min-width: 3rem; font-size: var(--letra-xl); }
+}

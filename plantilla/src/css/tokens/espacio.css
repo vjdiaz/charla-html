@@ -1,0 +1,42 @@
+/*
+ * Tokens de espacio: márgenes, radios, sombras y medidas del marco.
+ *
+ * PARÁMETRO: --densidad multiplica todos los espacios (0.8 más compacto, 1.2 más aireado).
+ */
+:root {
+  --densidad: 1;
+
+  --radio-s: 4px;
+  --radio: 8px;
+  --radio-pildora: 999px;
+  --sombra: 0 2px 6px hsl(var(--gama), 20%, 20%, 0.12);
+  --sombra-cajon: 0 0 2rem var(--color-velo);
+
+  --ancho-panel: 17rem;
+  --ancho-cajon: 20rem;
+  --lado-boton: 2.5rem;
+}
+
+/*
+ * --u es la unidad de medida: 1rem en el marco y el tamaño de letra en la diapositiva.
+ * Por eso los espacios se declaran en los dos sitios: así crecen con la letra.
+ */
+:root { --u: 1rem; }
+
+.diapositiva {
+  --escala: 1;                                    /* la reduce navegacion.js si algo no cabe */
+  --u: clamp(var(--letra-min), min(1.8cqi, 2.9cqb), var(--letra-max));
+  --ancho-contenido: 66;                          /* ancho máximo, en unidades --u */
+  --margen: max(calc(1.5 * var(--u)), calc((100cqi - var(--ancho-contenido) * var(--u)) / 2));
+  --alto-banda: calc(3.1 * var(--u));
+}
+
+:root,
+.diapositiva {
+  --espacio-2xs: calc(0.125 * var(--u) * var(--densidad));
+  --espacio-xs: calc(0.25 * var(--u) * var(--densidad));
+  --espacio-s: calc(0.5 * var(--u) * var(--densidad));
+  --espacio-m: calc(0.8 * var(--u) * var(--densidad));
+  --espacio-l: calc(1.2 * var(--u) * var(--densidad));
+  --espacio-xl: calc(2 * var(--u) * var(--densidad));
+}

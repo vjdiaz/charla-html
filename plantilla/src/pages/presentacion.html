@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mi presentación</title>
+  <meta name="description" content="Esqueleto mínimo para empezar a escribir.">
+  <link rel="icon" href="../img/logo.svg">
+  <link rel="stylesheet" href="../css/tokens/color.css">
+  <link rel="stylesheet" href="../css/tokens/tipografia.css">
+  <link rel="stylesheet" href="../css/tokens/espacio.css">
+  <link rel="stylesheet" href="../css/marco.css">
+  <link rel="stylesheet" href="../css/contenido.css">
+  <link rel="stylesheet" href="../css/interactivos.css">
+  <link rel="stylesheet" href="../css/impresion.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="../js/marco.js" defer></script>
+  <script src="../js/navegacion.js" defer></script>
+  <script src="../js/interactivos.js" defer></script>
+</head>
+<body>
+
+<header class="barra">
+  <h1 class="oculto">Mi presentación</h1>
+  <nav class="pestanas" aria-label="Presentaciones">
+    <a href="../index.html">Inicio</a>
+    <a href="presentacion.html" aria-current="page">Mi presentación</a>
+    <a href="componentes.html">Componentes</a>
+  </nav>
+</header>
+
+<main class="escenario" id="escenario">
+
+<section class="diapositiva portada" id="/portada" data-seccion="Portada">
+  <img src="../img/logo.svg" alt="Logotipo de ejemplo" width="150">
+  <h2>Título de la presentación</h2>
+  <p>Institución o departamento</p>
+</section>
+
+<section class="diapositiva" id="/contenidos" data-seccion="Contenidos">
+  <header class="banda"><h2><span class="subtitulo">Contenidos</span></h2></header>
+  <div class="cuerpo">
+    <div class="lateral">
+      <figure class="diagrama">
+        <button type="button" class="ampliar" data-ampliar aria-label="Ampliar imagen"><img src="../img/diagramas/ejemplo.svg" alt="Diagrama de ejemplo: entrada, proceso y salida"></button>
+      </figure>
+      <ol class="indice">
+        <li><a href="#/primera-seccion">Primera sección</a></li>
+        <li><a href="#/segunda-seccion">Segunda sección</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="diapositiva" id="/primera-seccion" data-seccion="Primera sección">
+  <header class="banda"><h2><span class="subtitulo">Primera sección</span></h2></header>
+  <div class="cuerpo">
+    <p>Idea principal en una o dos frases, con lo importante en <strong>negrita</strong>.</p>
+    <ul>
+      <li>Primer punto.</li>
+      <li>Segundo punto.
+        <ul>
+          <li>Detalle del segundo punto.</li>
+        </ul>
+      </li>
+    </ul>
+    <aside class="aviso nota">
+      <p><strong>Nota</strong>: un matiz que conviene recordar.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="diapositiva" id="/primera-seccion-un-aspecto-concreto" data-seccion="Primera sección">
+  <header class="banda"><h2><span class="seccion">Primera sección</span> <span class="subtitulo">Un aspecto concreto</span></h2></header>
+  <div class="cuerpo">
+    <table>
+      <thead><tr><th scope="col">Elemento</th><th scope="col">Descripción</th></tr></thead>
+      <tbody>
+        <tr><td data-col="Elemento"><strong>Uno</strong></td><td data-col="Descripción">Qué es y para qué sirve</td></tr>
+        <tr><td data-col="Elemento"><strong>Dos</strong></td><td data-col="Descripción">Qué es y para qué sirve</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="diapositiva" id="/segunda-seccion" data-seccion="Segunda sección">
+  <header class="banda"><h2><span class="subtitulo">Segunda sección</span></h2></header>
+  <div class="cuerpo">
+    <ol class="pasos">
+      <li><strong>Primero</strong> Qué se hace</li>
+      <li><strong>Después</strong> Qué se hace</li>
+      <li><strong>Al final</strong> Qué se obtiene</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+</body>
+</html>

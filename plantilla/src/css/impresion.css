@@ -1,0 +1,65 @@
+/*
+ * PDF desde el navegador: Imprimir > Guardar como PDF, una diapositiva por página.
+ * navegacion.js pone la clase .imprimiendo antes de imprimir, ajusta la letra de cada
+ * diapositiva a su página y lo deshace al terminar.
+ */
+@page {
+  size: 1280px 720px;
+  margin: 0;
+}
+
+.js.imprimiendo {
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+
+  body { display: block; width: 1280px; height: auto; overflow: visible; }
+  .escenario { width: 1280px; container-type: inline-size; }
+
+  :is(.barra, .panel, .velo, .pie, .visor, .copiar, .ficheros, .solo-js,
+      .ficha-detalle) { display: none; }
+
+  .diapositiva {
+    --u: calc(24px * var(--escala));
+
+    position: relative;
+    display: block;
+    width: 1280px;
+    height: 720px;
+    overflow: hidden;
+    animation: none;
+    break-after: page;
+    break-inside: avoid;
+
+    &:last-child { break-after: auto; }
+
+    &::after {
+      content: attr(data-numero);
+      position: absolute;
+      right: 36px;
+      bottom: 12px;
+      color: var(--color-texto-suave);
+      font-size: 14px;
+    }
+  }
+
+  .portada { display: flex; }
+  .portada::after { content: none; }
+  .cuerpo { padding-bottom: 40px; }
+
+  /* Los visores de PDF pintan mal las sombras y la máscara estirada de la llave */
+  :is(.codigo, .tarjetas > li) { box-shadow: none; }
+
+  .llave::before {
+    border: 3px solid var(--color-primario);
+    border-right: 0;
+    border-radius: var(--radio) 0 0 var(--radio);
+    background: none;
+    mask: none;
+  }
+
+  /* Interactivos: contenido completo, sin estado */
+  .solucion.cerrada .solucion-texto { display: block; }
+  .fichas button { background: none; color: inherit; }
+  .fichas button strong { color: var(--color-primario); }
+  .fichas button .detalle { display: block; margin-top: var(--espacio-xs); font-size: var(--letra-s); }
+}

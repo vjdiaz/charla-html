@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Componentes</title>
+  <meta name="description" content="Muestrario de todos los componentes disponibles, para copiar y adaptar.">
+  <link rel="icon" href="../img/logo.svg">
+  <link rel="stylesheet" href="../css/tokens/color.css">
+  <link rel="stylesheet" href="../css/tokens/tipografia.css">
+  <link rel="stylesheet" href="../css/tokens/espacio.css">
+  <link rel="stylesheet" href="../css/marco.css">
+  <link rel="stylesheet" href="../css/contenido.css">
+  <link rel="stylesheet" href="../css/interactivos.css">
+  <link rel="stylesheet" href="../css/impresion.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="../js/marco.js" defer></script>
+  <script src="../js/navegacion.js" defer></script>
+  <script src="../js/interactivos.js" defer></script>
+</head>
+<body>
+
+<header class="barra">
+  <h1 class="oculto">Componentes</h1>
+  <nav class="pestanas" aria-label="Presentaciones">
+    <a href="../index.html">Inicio</a>
+    <a href="presentacion.html">Mi presentación</a>
+    <a href="componentes.html" aria-current="page">Componentes</a>
+  </nav>
+</header>
+
+<main class="escenario" id="escenario">
+
+<section class="diapositiva portada" id="/portada" data-seccion="Portada">
+  <img src="../img/logo.svg" alt="Logotipo de ejemplo" width="150">
+  <h2>Muestrario de componentes</h2>
+  <p>Cada diapositiva enseña uno o varios componentes, para copiar su HTML</p>
+</section>
+
+<section class="diapositiva" id="/contenidos" data-seccion="Contenidos">
+  <header class="banda"><h2><span class="subtitulo">Contenidos</span></h2></header>
+  <div class="cuerpo">
+    <div class="lateral">
+      <figure class="diagrama">
+        <button type="button" class="ampliar" data-ampliar aria-label="Ampliar imagen"><img src="../img/diagramas/ejemplo.svg" alt="Diagrama de ejemplo: entrada, proceso y salida"></button>
+      </figure>
+      <ol class="indice">
+        <li><a href="#/texto">Texto</a></li>
+        <li><a href="#/listas-tarjetas-y-cifras">Listas</a></li>
+        <li><a href="#/composicion-columnas">Composición</a></li>
+        <li><a href="#/tablas">Tablas</a></li>
+        <li><a href="#/codigo">Código</a></li>
+        <li><a href="#/pestanas-primera">Pestañas</a></li>
+        <li><a href="#/interactivos">Interactivos</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="diapositiva" id="/texto" data-seccion="Texto">
+  <header class="banda"><h2><span class="subtitulo">Texto</span></h2></header>
+  <div class="cuerpo">
+    <h3>Formato en línea</h3>
+    <ul>
+      <li><strong>Negrita</strong>, <em>cursiva</em>, <code>código</code> y <span class="suave">texto suave</span>.</li>
+      <li>Etiquetas: <span class="etiqueta">neutra</span> <span class="etiqueta info">info</span> <span class="etiqueta exito">éxito</span> <span class="etiqueta atencion">atención</span> <span class="etiqueta peligro">peligro</span></li>
+      <li>Teclas: <kbd>Esc</kbd> y <kbd>F</kbd>.</li>
+      <li>Icono en línea: <img class="icono" src="../img/iconos/ejemplo.svg" alt=""> Ejemplo.</li>
+      <li>Enlaces: <a href="#/codigo">a otra diapositiva</a> y <a href="https://developer.mozilla.org/es/" target="_blank" rel="noopener">a una web</a>.</li>
+    </ul>
+    <p class="resaltado">Una frase <em>grande</em> y centrada</p>
+    <div class="centrado">
+      <p>Un párrafo centrado, de tamaño normal.</p>
+    </div>
+  </div>
+</section>
+
+<section class="diapositiva" id="/texto-avisos" data-seccion="Texto">
+  <header class="banda"><h2><span class="seccion">Texto</span> <span class="subtitulo">Avisos</span></h2></header>
+  <div class="cuerpo">
+    <aside class="aviso nota">
+      <p><strong>Nota</strong>: información complementaria.</p>
+    </aside>
+    <aside class="aviso consejo">
+      <p><strong>Consejo</strong>: una recomendación práctica.</p>
+    </aside>
+    <aside class="aviso atencion">
+      <p><strong>Atención</strong>: algo que exige cuidado.</p>
+    </aside>
+    <aside class="aviso peligro">
+      <p><strong>Peligro</strong>: un riesgo serio.</p>
+    </aside>
+  </div>
+</section>
+
+<section class="diapositiva" id="/listas-tarjetas-y-cifras" data-seccion="Listas">
+  <header class="banda"><h2><span class="seccion">Listas</span> <span class="subtitulo">Tarjetas y cifras</span></h2></header>
+  <div class="cuerpo">
+    <ul class="tarjetas c3">
+      <li><strong>Primera</strong> Texto de la tarjeta.</li>
+      <li><strong>Segunda</strong> Texto de la tarjeta.</li>
+      <li><strong>Tercera</strong> Texto de la tarjeta.</li>
+    </ul>
+    <ol class="tarjetas c2">
+      <li><strong>Numerada</strong> Con una lista numerada, cada tarjeta lleva su número.</li>
+      <li><strong>Numerada</strong> Con <code>c2</code> se reparten en dos columnas.</li>
+    </ol>
+    <ul class="cifras">
+      <li><strong>3</strong> presentaciones</li>
+      <li><strong>45 min</strong> de duración</li>
+      <li><strong>100 %</strong> editable</li>
+    </ul>
+  </div>
+</section>
+
+<section class="diapositiva" id="/listas-secuencias" data-seccion="Listas">
+  <header class="banda"><h2><span class="seccion">Listas</span> <span class="subtitulo">Secuencias</span></h2></header>
+  <div class="cuerpo">
+    <ol class="linea-tiempo">
+      <li><strong>2000</strong> <strong>Origen</strong>: primer hito</li>
+      <li><strong>2010</strong> <strong>Desarrollo</strong>: segundo hito</li>
+      <li><strong>2020</strong> <strong>Madurez</strong>: tercer hito</li>
+    </ol>
+    <ol class="pasos">
+      <li><strong>Preparar</strong> Reunir el material</li>
+      <li><strong>Escribir</strong> Redactar el contenido</li>
+      <li><strong>Revisar</strong> Comprobar el resultado</li>
+    </ol>
+    <div class="llave">
+      <h3>Concepto</h3>
+      <ul>
+        <li><strong>Primera parte</strong>: descripción.</li>
+        <li><strong>Segunda parte</strong>: descripción.</li>
+        <li><strong>Tercera parte</strong>: descripción.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="diapositiva" id="/composicion-columnas" data-seccion="Composición">
+  <header class="banda"><h2><span class="seccion">Composición</span> <span class="subtitulo">Columnas</span></h2></header>
+  <div class="cuerpo">
+    <div class="columnas separadas">
+      <div>
+        <p><strong>Izquierda</strong></p>
+        <ul>
+          <li>Cada columna es un <code>div</code>.</li>
+          <li><code>separadas</code> dibuja una línea entre ellas.</li>
+        </ul>
+      </div>
+      <div>
+        <p><strong>Derecha</strong></p>
+        <ul>
+          <li>Puede haber más de dos.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="columnas" style="--cols: 2fr 1fr">
+      <div>
+        <p>Con <code>2fr 1fr</code>, la primera columna ocupa el doble que la segunda. La proporción admite tantos valores como columnas haya.</p>
+      </div>
+      <div>
+        <p>Columna estrecha.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="diapositiva" id="/composicion-comparativas" data-seccion="Composición">
+  <header class="banda"><h2><span class="seccion">Composición</span> <span class="subtitulo">Comparativas</span></h2></header>
+  <div class="cuerpo">
+    <div class="comparativa">
+      <div>
+        <h3>Opción A</h3>
+        <ul>
+          <li>Una característica</li>
+          <li>Otra característica</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Opción B</h3>
+        <ul>
+          <li>Una característica</li>
+          <li>Otra característica</li>
+        </ul>
+      </div>
+    </div>
+    <div class="comparativa mal-bien">
+      <div>
+        <h3>Evitar</h3>
+        <ul>
+          <li>Diapositivas con demasiado texto</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Preferir</h3>
+        <ul>
+          <li>Una idea por diapositiva</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="diapositiva" id="/composicion-figuras" data-seccion="Composición">
+  <header class="banda"><h2><span class="seccion">Composición</span> <span class="subtitulo">Figuras</span></h2></header>
+  <div class="cuerpo">
+    <div class="con-figura">
+      <div>
+        <p>El texto va a la izquierda y la imagen a la derecha.</p>
+        <ul>
+          <li>La imagen se amplía al pulsarla.</li>
+          <li>El texto alternativo describe lo que se ve.</li>
+        </ul>
+      </div>
+      <figure class="diagrama">
+        <button type="button" class="ampliar" data-ampliar aria-label="Ampliar imagen"><img src="../img/diagramas/ejemplo.svg" alt="Diagrama de ejemplo: entrada, proceso y salida"></button>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="diapositiva" id="/tablas" data-seccion="Tablas">
+  <header class="banda"><h2><span class="subtitulo">Tablas</span></h2></header>
+  <div class="cuerpo">
+    <table>
+      <thead><tr><th scope="col">Columna</th><th scope="col">Descripción</th><th scope="col">Estado</th></tr></thead>
+      <tbody>
+        <tr><td data-col="Columna"><strong>Fila 1</strong></td><td data-col="Descripción">En pantallas estrechas, cada fila pasa a ser una ficha</td><td data-col="Estado"><span class="etiqueta exito">lista</span></td></tr>
+        <tr><td data-col="Columna"><strong>Fila 2</strong></td><td data-col="Descripción">El atributo <code>data-col</code> repite el nombre de la columna</td><td data-col="Estado"><span class="etiqueta atencion">pendiente</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="diapositiva" id="/codigo" data-seccion="Código">
+  <header class="banda"><h2><span class="subtitulo">Código</span></h2></header>
+  <div class="cuerpo">
+    <div class="columnas">
+      <div>
+        <figure class="codigo terminal">
+          <figcaption><span>zsh</span><button type="button" class="copiar" data-copiar>Copiar</button></figcaption>
+          <pre><code><span class="com"># comentario</span>
+open src/index.html<span class="com">   # abre la presentación</span></code></pre>
+        </figure>
+        <figure class="codigo editor">
+          <figcaption><span>ajustes.json</span><button type="button" class="copiar" data-copiar>Copiar</button></figcaption>
+          <pre><code>{
+  <span class="clave">"nombre"</span>: "valor"
+}</code></pre>
+        </figure>
+      </div>
+      <div>
+        <figure class="codigo simple">
+          <figcaption><span>notas</span><button type="button" class="copiar" data-copiar>Copiar</button></figcaption>
+          <pre><code>Marco sencillo, sin botones de ventana.</code></pre>
+        </figure>
+        <ul class="arbol">
+          <li><details open><summary><span class="nombre">proyecto/</span></summary>
+            <ul>
+              <li><details open><summary><span class="nombre">notes/</span> <span class="desc">notas de partida</span></summary>
+                <ul>
+                  <li class="fichero"><span class="nombre">tema.md</span></li>
+                </ul>
+              </details></li>
+              <li class="carpeta"><span class="nombre">src/</span> <span class="desc">página web</span></li>
+            </ul>
+          </details></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="diapositiva" id="/pestanas-primera" data-seccion="Pestañas">
+  <header class="banda"><h2><span class="seccion">Pestañas</span> <span class="subtitulo">Primera</span></h2></header>
+  <div class="cuerpo">
+    <nav class="ficheros" aria-label="Diapositivas relacionadas">
+      <a href="#/pestanas-primera" aria-current="page">primera</a>
+      <a href="#/pestanas-segunda">segunda</a>
+    </nav>
+    <p>Cada diapositiva hermana repite la misma lista de enlaces; la actual queda marcada.</p>
+  </div>
+</section>
+
+<section class="diapositiva" id="/pestanas-segunda" data-seccion="Pestañas">
+  <header class="banda"><h2><span class="seccion">Pestañas</span> <span class="subtitulo">Segunda</span></h2></header>
+  <div class="cuerpo">
+    <nav class="ficheros" aria-label="Diapositivas relacionadas">
+      <a href="#/pestanas-primera">primera</a>
+      <a href="#/pestanas-segunda" aria-current="page">segunda</a>
+    </nav>
+    <p>Útil para enseñar varios ficheros o variantes de un mismo ejemplo.</p>
+  </div>
+</section>
+
+<section class="diapositiva" id="/interactivos" data-seccion="Interactivos">
+  <header class="banda"><h2><span class="subtitulo">Interactivos</span></h2></header>
+  <div class="cuerpo">
+    <ul class="fichas" data-fichas>
+      <li><strong>Concepto 1</strong> <span class="equivale">equivalencia</span> <span class="detalle">Explicación que aparece al pulsar la ficha.</span></li>
+      <li><strong>Concepto 2</strong> <span class="equivale">equivalencia</span> <span class="detalle">Otra explicación.</span></li>
+      <li><strong>Concepto 3</strong> <span class="equivale">equivalencia</span> <span class="detalle">Una explicación más.</span></li>
+    </ul>
+    <p><strong>Pregunta</strong>: ¿qué elemento contiene cada diapositiva?</p>
+    <div class="solucion" data-solucion>
+      <div class="controles solo-js">
+        <button type="button" aria-expanded="false">Ver la solución</button>
+      </div>
+      <div class="solucion-texto">
+        <p><strong>Un <code>section</code></strong> con la clase <code>diapositiva</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+</body>
+</html>
