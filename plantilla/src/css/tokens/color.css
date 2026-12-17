@@ -1,0 +1,48 @@
+/*
+ * Tokens de color.
+ *
+ * PARÁMETRO: --gama es el tono HSL (0-360) del que salen todos los colores salvo
+ * los semánticos. Los diagramas de img/ no lo heredan: llevan el tono escrito dentro.
+ */
+:root {
+  --gama: 351;
+
+  /* Superficies */
+  --color-fondo: hsl(var(--gama), 20%, 99%);
+  --color-superficie: hsl(var(--gama), 14%, 96%);
+  --color-superficie-alt: hsl(var(--gama), 14%, 92%);
+  --color-borde: hsl(var(--gama), 30%, 86%);
+  --color-lamina: white;                          /* tras las imágenes ampliadas */
+  --color-velo: hsl(0, 0%, 0%, 0.5);              /* detrás de cajones y ventanas */
+
+  /* Texto */
+  --color-texto: hsl(var(--gama), 18%, 20%);
+  --color-texto-suave: hsl(var(--gama), 12%, 42%);
+
+  /* Primario y acento */
+  --color-primario: hsl(var(--gama), 75%, 37%);
+  --color-sobre-primario: hsl(var(--gama), 12%, 96%);
+  --color-acento-suave: hsl(var(--gama), 55%, 94%);
+
+  /* Semánticos: tono fijo, independiente de la gama */
+  --color-info: hsl(212, 70%, 40%);
+  --color-info-suave: hsl(212, 70%, 95%);
+  --color-exito: hsl(145, 55%, 30%);
+  --color-exito-suave: hsl(145, 45%, 94%);
+  --color-atencion: hsl(36, 90%, 28%);
+  --color-atencion-suave: hsl(42, 90%, 93%);
+  --color-peligro: hsl(0, 70%, 42%);
+  --color-peligro-suave: hsl(0, 75%, 95%);
+
+  /* Código */
+  --color-codigo-fondo: hsl(var(--gama), 28%, 17%);
+  --color-codigo-barra: hsl(var(--gama), 16%, 30%);
+  --color-codigo-texto: hsl(var(--gama), 12%, 93%);
+  --color-codigo-realce: hsl(0, 0%, 100%, 0.13);
+  --color-sintaxis-comentario: hsl(var(--gama), 12%, 68%);
+  --color-sintaxis-clave: hsl(200, 70%, 78%);
+  --color-sintaxis-titulo: hsl(40, 85%, 72%);
+  --color-ventana-1: hsl(0, 70%, 60%);
+  --color-ventana-2: hsl(40, 85%, 55%);
+  --color-ventana-3: hsl(145, 50%, 50%);
+}

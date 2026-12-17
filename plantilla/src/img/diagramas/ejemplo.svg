@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 200" font-family="Montserrat, system-ui, sans-serif" font-size="22" font-weight="600" text-anchor="middle">
+  <defs>
+    <marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0 0l10 5-10 5z" fill="hsl(351, 75%, 37%)"/>
+    </marker>
+  </defs>
+  <g fill="hsl(351, 55%, 94%)" stroke="hsl(351, 75%, 37%)" stroke-width="3">
+    <rect x="10" y="60" width="160" height="80" rx="12"/>
+    <rect x="240" y="60" width="160" height="80" rx="12"/>
+    <rect x="470" y="60" width="160" height="80" rx="12"/>
+  </g>
+  <g stroke="hsl(351, 75%, 37%)" stroke-width="3" marker-end="url(#punta)">
+    <path d="M174 100h62"/>
+    <path d="M404 100h62"/>
+  </g>
+  <g fill="hsl(351, 18%, 20%)">
+    <text x="90" y="108">Entrada</text>
+    <text x="320" y="108">Proceso</text>
+    <text x="550" y="108">Salida</text>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+/*
+ * Tokens de tipografía.
+ *
+ * PARÁMETROS: las dos familias, y --letra-min / --letra-max, los límites entre los que
+ * crece la letra de la diapositiva según la ventana. En presentación y en PDF el tamaño
+ * depende solo del área disponible.
+ */
+:root {
+  --fuente-principal: 'Montserrat', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --fuente-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --letra-min: 16px;
+  --letra-max: 24px;
+
+  /* Escala, relativa al texto que la contiene (el tamaño normal es 1em) */
+  --letra-xs: 0.75em;
+  --letra-s: 0.85em;
+  --letra-m: 0.92em;
+  --letra-l: 1.1em;
+  --letra-xl: 1.35em;
+  --letra-2xl: 1.7em;
+  --letra-3xl: 2.4em;
+
+  --peso-normal: 400;
+  --peso-fuerte: 600;
+
+  --interlineado: 1.45;
+  --interlineado-titulo: 1.25;
+}
